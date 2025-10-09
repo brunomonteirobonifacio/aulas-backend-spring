@@ -2,6 +2,7 @@ package com.example.demo.controller;
 
 import com.example.demo.models.Produto;
 import com.example.demo.service.ProdutoService;
+import jakarta.annotation.Nullable;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -18,7 +19,7 @@ public class ProdutoController {
     private ProdutoService produtoService;
 
     @GetMapping
-    public ResponseEntity<List<Produto>> listar(@RequestParam String nome) {
+    public ResponseEntity<List<Produto>> listar(@RequestParam @Nullable String nome) {
         return ResponseEntity.ok(produtoService.listarProdutos(nome));
     }
 
