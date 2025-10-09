@@ -29,7 +29,7 @@ public class ProdutoController {
 
     @GetMapping("/produto-desconhecido")
     public ResponseEntity<List<Produto>> buscarPrecoDesconhecido() {
-
+        return ResponseEntity.ok(produtoService.listarPrecoDesconhecido());
     }
 
     @PostMapping
