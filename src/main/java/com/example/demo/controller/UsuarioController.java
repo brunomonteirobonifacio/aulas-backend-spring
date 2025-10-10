@@ -35,7 +35,7 @@ public class UsuarioController {
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<UsuarioDTO> atualizar(@PathVariable UUID id, @RequestBody UsuarioCreateDTO dto) {
+    public ResponseEntity<UsuarioDTO> atualizar(@PathVariable UUID id, @Valid @RequestBody UsuarioCreateDTO dto) {
         return ResponseEntity.status(HttpStatus.ACCEPTED).body(usuarioService.atualizar(id, dto));
     }
 
